@@ -34,7 +34,7 @@ I may or may not implement some of these improvements in the future.
 - More levels with increasing difficulty
 - Music and SFX
 - GUI
-- Power ups and multi ball
+- Power ups and multi ballad
 - Better and more varied brick sprites
 - Options menu
 - Shaders and particles
@@ -42,6 +42,7 @@ I may or may not implement some of these improvements in the future.
 - Leaderboard
 
 ## Assets Used
-All art made by me (if we can call it art), based on the [Chasm palette](https://lospec.com/palette-list/chasm) found on lospec.com.
+All 2D art made by me (if we can call it art), based on the [Chasm palette](https://lospec.com/palette-list/chasm) found on lospec.com.
 
-Font: [Home Bideo Font](https://ggbot.itch.io/home-video-font)
+- Font: [Home Bideo Font](https://ggbot.itch.io/home-video-font)
+- Music [The Arplands](https://opengameart.org/content/the-arplands) by LordZintick

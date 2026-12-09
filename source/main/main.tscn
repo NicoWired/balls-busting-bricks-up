@@ -7,5 +7,7 @@
 process_mode = 3
 script = ExtResource("1_nevys")
 
+[node name="LevelCanvas" type="CanvasLayer" parent="." unique_id=1207399112]
+
 [node name="Menu" parent="." unique_id=1881418897 instance=ExtResource("2_n3iyj")]
 visible = false

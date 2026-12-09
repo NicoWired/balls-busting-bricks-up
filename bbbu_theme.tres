@@ -1,0 +1,30 @@
+[gd_resource type="Theme" format=3 uid="uid://d28q1f24lj8uv"]
+
+[ext_resource type="FontFile" uid="uid://4do5jppqxerl" path="res://assets/font/HomeVideo-Regular.otf" id="1_fqyhu"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rvumf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+color = Color(1, 1, 1, 1)
+grow_begin = 0.0
+grow_end = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncuqy"]
+bg_color = Color(0.29803923, 0.3764706, 0.6666667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.3647059, 0.8, 1)
+
+[resource]
+AnnouncementLabel/base_type = &"Label"
+AnnouncementLabel/fonts/font = ExtResource("1_fqyhu")
+HSeparator/styles/separator = SubResource("StyleBoxLine_rvumf")
+MarginContainer/constants/margin_bottom = 16
+MarginContainer/constants/margin_left = 16
+MarginContainer/constants/margin_right = 16
+MarginContainer/constants/margin_top = 16
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_ncuqy")

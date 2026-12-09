@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bmjc8sj33pit8" path="res://source/Announcements/announcements.gd" id="1_qmalr"]
 
+[sub_resource type="Theme" id="Theme_fqyhu"]
+
+[sub_resource type="Theme" id="Theme_qmalr"]
+
+[sub_resource type="Theme" id="Theme_knh2c"]
+
 [node name="Announcements" type="CanvasLayer" unique_id=105652722]
 script = ExtResource("1_qmalr")
 
@@ -23,6 +29,8 @@ grow_vertical = 2
 [node name="TopLabel" type="Label" parent="LabelsContainer" unique_id=1200492081]
 layout_mode = 2
 size_flags_vertical = 3
+theme = SubResource("Theme_fqyhu")
+theme_type_variation = &"AnnouncementLabel"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -30,6 +38,8 @@ autowrap_mode = 3
 [node name="MainLabel" type="Label" parent="LabelsContainer" unique_id=952609603]
 layout_mode = 2
 size_flags_vertical = 3
+theme = SubResource("Theme_qmalr")
+theme_type_variation = &"AnnouncementLabel"
 text = "TEST"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -38,6 +48,8 @@ autowrap_mode = 3
 [node name="BottomLabel" type="Label" parent="LabelsContainer" unique_id=1763153624]
 layout_mode = 2
 size_flags_vertical = 3
+theme = SubResource("Theme_knh2c")
+theme_type_variation = &"AnnouncementLabel"
 text = "PRESS SPACE TO PLAY AGAIN"
 horizontal_alignment = 1
 vertical_alignment = 1
