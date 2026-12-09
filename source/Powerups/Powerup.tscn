@@ -15,6 +15,8 @@ script = ExtResource("1_wlkac")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1857196578]
 texture = SubResource("PlaceholderTexture2D_wlkac")
+centered = false
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1911694022]
+position = Vector2(8, 4)
 shape = SubResource("RectangleShape2D_evpsf")
