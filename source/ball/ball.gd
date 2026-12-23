@@ -9,6 +9,7 @@ const STARTING_ANGLE: float = deg_to_rad(315)
 const MIN_Y_ANGLE: float = deg_to_rad(20)
 const PADDLE_X_FACTOR: float = 0.3
 const MAX_COLLISION_LOOP: int = 10
+const SFX_BALL_BOUNCE: AudioStream = preload("res://assets/sfx/sfx_movement_jump7.wav")
 
 var speed_multiplier: float = 1.0
 var frame_movement: Vector2
@@ -18,9 +19,15 @@ var hold_position: Marker2D
 var collision_counter: int = 0
 var dead: bool = false
 var level: int = 1
+var ball_sfx: AudioStreamPlayer
 
 func _ready() -> void:
 	velocity = Vector2.from_angle(STARTING_ANGLE) * (SPEED + LEVEL_SPEED_INCREASE * level)
+	
+	ball_sfx = AudioStreamPlayer.new()
+	add_child(ball_sfx)
+	ball_sfx.bus = "SFX"
+	ball_sfx.stream = SFX_BALL_BOUNCE
 
 func _physics_process(delta: float) -> void:
 	if on_hold:
@@ -42,7 +49,9 @@ func _physics_process(delta: float) -> void:
 				break
 			if collision_counter > MAX_COLLISION_LOOP:
 				break
-		collision_counter = 0
+		if collision_counter > 0:
+			ball_sfx.play()
+			collision_counter = 0
 		velocity = enforce_min_y(velocity)
 
 func enforce_min_y(current_movement: Vector2) -> Vector2:

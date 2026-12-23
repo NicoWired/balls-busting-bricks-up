@@ -5,20 +5,20 @@ const MUSIC: AudioStream = preload("res://assets/music/the_arplands.ogg")
 var bgm: AudioStreamPlayer = AudioStreamPlayer.new()
 var muted: bool = false:
 	set(value):
-		if value:
-			bgm.volume_linear = 0
-		else:
-			bgm.volume_linear = Config.bgm_volume
-		muted = value
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), value)
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
+	Config.bgm_volume_changed.connect(func(_x): AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("BGM"), Config.bgm_volume))
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("BGM"), Config.bgm_volume)
+	
+	Config.sfx_volume_changed.connect(func(_x): AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), Config.sfx_volume))
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), Config.sfx_volume)
+	
 	add_child(bgm)
-	bgm.volume_linear = Config.bgm_volume
-	Config.bgm_volume_changed.connect(func(x): bgm.volume_linear = x)
+	bgm.bus = "BGM"
 	bgm.stream = MUSIC
 	bgm.play()
 	bgm.finished.connect(func(): bgm.play())
-
-	
