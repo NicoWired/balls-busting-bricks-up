@@ -12,6 +12,9 @@ const BALL_Y_OFFSET: int = -6
 const BASE_PADDLE_SIZE: int = 5
 
 var level: int = 1
+var width: float:
+		get:
+			return paddle_mid.texture.get_size().x * paddle_mid.scale.x + SIDE_X * 2.0
 
 @onready var paddle_left: Sprite2D = $PaddleLeft
 @onready var paddle_mid: Sprite2D = $PaddleMid
@@ -21,7 +24,7 @@ var level: int = 1
 @onready var right_collision: CollisionShape2D = $RightCollision
 @onready var ball_spawn: Marker2D = $BallSpawn
 @onready var area: Area2D = $Area
-
+@onready var drag_controller: DragController = $DragController
 
 
 func _ready() -> void:
@@ -29,7 +32,9 @@ func _ready() -> void:
 	change_paddle_size()
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_pressed("left"):
+	if drag_controller.dragging:
+		velocity.x = SPEED * drag_controller.direction
+	elif Input.is_action_pressed("left"):
 		velocity.x = SPEED * -1
 	elif Input.is_action_pressed("right"):
 		velocity.x = SPEED
@@ -89,6 +94,8 @@ func change_paddle_size() -> void:
 	paddle_mid.scale.x = factor
 	align_paddle()
 	setup_area()
+	drag_controller.custom_maximum_size = Vector2(width, HEIGHT)
+	drag_controller.position.x = -width/2
 
 func setup_area() -> void:
 	for child in area.get_children():
