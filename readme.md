@@ -14,35 +14,24 @@
 
 
 # Intro
-For now, this is just a small game inspired by Breakout/Arkanoid. I'll keep working on it and adding some new features, more on that below.
+A small game inspired by Breakout/Arkanoid, but with my own twist.
 
 ## Controls
 - A: Move left
 - D: Move right
 - Space: Start
 - Left Ctrl (hold): Speed up time
+You can also drag the paddle with your mouse!
 
 ## Installation
-- Download Godot from [godotengine.org](https://godotengine.org/)
-- Clone this repository
-- Import the project into Godot and run it
-- Alternatively, executables for Windows, Linux, and Android can be downloaded on itch.io (coming soon).
+You can play it online or find the installers [here](https://nicowired.itch.io/balls-busting-bricks-up)
 
-## ToDo
-I may or may not implement some of these improvements in the future.
-- Better collisions
-- More levels with increasing difficulty
-- Music and SFX
-- GUI
-- Power ups and multi ballad
-- Better and more varied brick sprites
-- Options menu
-- Shaders and particles
-- Android version
-- Leaderboard
 
 ## Assets Used
-All 2D art made by me (if we can call it art), based on the [Chasm palette](https://lospec.com/palette-list/chasm) found on lospec.com.
+All 2D art made by me (if we can call it art)
 
 - Font: [Home Bideo Font](https://ggbot.itch.io/home-video-font)
-- Music [The Arplands](https://opengameart.org/content/the-arplands) by LordZintick
+- Music: [The Arplands](https://opengameart.org/content/the-arplands) by LordZintick
+- SFX: [512 Sound Effects (8-bit style)](https://opengameart.org/content/512-sound-effects-8-bit-style)
+- Palette: [Chasm](https://lospec.com/palette-list/chasm)
+- Icons: [Simple Icons](https://simpleicons.org)
