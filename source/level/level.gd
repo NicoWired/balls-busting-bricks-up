@@ -4,7 +4,6 @@ extends Node
 const MAX_LIFE: int = 3
 
 var awaiting_restart: bool = false
-var current_level: int = 0
 
 var life: int = MAX_LIFE:
 	set(value):
@@ -24,10 +23,9 @@ var score: int = 0:
 func _ready() -> void:
 	board.life_lost.connect(_on_life_lost)
 	board.life_gained.connect(func(): life += 1)
-	board.no_bricks_left.connect(_on_no_bricks_left)
 	board.score_increase.connect(_on_score_increase)
 	start_level()
-	announcements.next_level(current_level)
+	#announcements.next_level(current_level)
 
 
 func _process(_delta: float) -> void:
@@ -41,11 +39,10 @@ func _process(_delta: float) -> void:
 		else:
 			board.space_pressed()
 	if Input.is_action_just_pressed("debug") and OS.is_debug_build():
-		_on_no_bricks_left()
+		pass
 
 func start_level() -> void:
-	current_level += 1
-	board.setup_board(current_level)
+	board.setup_board()
 	hud.set_life(life)
 	hud.set_score(score)
 
@@ -67,13 +64,8 @@ func _on_life_lost() -> void:
 func _on_score_increase(points: int) -> void:
 	score += points
 
-func _on_no_bricks_left() -> void:
-	restart_level()
-	announcements.next_level(current_level)
-
 func game_over() -> void:
 	awaiting_restart = true
 	life = MAX_LIFE
 	score = 0
-	current_level = 0
 	announcements.game_over()

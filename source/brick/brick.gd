@@ -1,5 +1,5 @@
 class_name Brick
-extends StaticBody2D
+extends AnimatableBody2D
 
 signal got_hit
 
@@ -13,8 +13,18 @@ const TEXTURES: Dictionary[int,Texture2D] = {
 }
 
 var points: int = 0
+var move_counter: float = 0
+var speed: float
 
 @onready var brick_sprite: Sprite2D = $BrickSprite
+
+
+func _physics_process(delta: float) -> void:
+	move_counter += delta
+	if move_counter >= speed:
+		position.y += 1
+		move_counter -= speed
+
 
 func hit() -> void:
 	got_hit.emit(self)

@@ -11,7 +11,6 @@ const SPEED: int = 200
 const BALL_Y_OFFSET: int = -6
 const BASE_PADDLE_SIZE: int = 5
 
-var level: int = 1
 var width: float:
 		get:
 			return paddle_mid.texture.get_size().x * paddle_mid.scale.x + SIDE_X * 2.0
@@ -88,10 +87,7 @@ func align_paddle() -> void:
 
 
 func change_paddle_size() -> void:
-	var factor: int = BASE_PADDLE_SIZE - level
-	if factor < 1:
-		factor = 1
-	paddle_mid.scale.x = factor
+	paddle_mid.scale.x = BASE_PADDLE_SIZE
 	align_paddle()
 	setup_area()
 	drag_controller.custom_maximum_size = Vector2(width, HEIGHT)

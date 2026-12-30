@@ -3,7 +3,6 @@ extends CanvasLayer
 
 signal life_lost
 signal life_gained
-signal no_bricks_left
 signal score_increase
 
 const BRICK_LAYOUT: Vector2i = Vector2i(10,6)
@@ -12,7 +11,10 @@ const PADDLE_START_POS: Vector2i = Vector2i(80, 260)
 const POWERUP_CHANCE: float = 0.2
 
 var paddle: Paddle
-var current_level: int
+var brick_texture: int = 1
+var brick_speed: float = 0.7
+var brick_spawn_counter: float = 0
+var brick_texture_direction: int = 1
 
 @onready var bricks: Node2D = $Bricks
 @onready var balls: Node2D = $Balls
@@ -26,9 +28,14 @@ func _ready() -> void:
 	setup_walls()
 	setup_death()
 
+func _physics_process(delta: float) -> void:
+	brick_spawn_counter += delta
+	if brick_spawn_counter > brick_speed * Brick.SIZE.y:
+		brick_spawner(BRICK_Y_OFFSET)
+		brick_spawn_counter = 0
+
 #region setup
-func setup_board(level: int):
-	current_level = level
+func setup_board():
 	setup_bricks()
 	setup_paddle()
 	setup_ball()
@@ -38,31 +45,35 @@ func cleanup_powerups() -> void:
 	for child in power_ups.get_children():
 		child.queue_free()
 
+func brick_spawner(y_pos: float = 0) -> void:
+	for x in range(0, BRICK_LAYOUT.x):
+		var brick: Brick = preload("res://source/brick/Brick.tscn").instantiate()
+		brick.position = Vector2(x * Brick.SIZE.x, y_pos)
+		brick.points = 1
+		brick.speed = brick_speed
+		brick.got_hit.connect(_on_brick_hit)
+		bricks.add_child(brick)
+		brick.set_texture(brick_texture)
+	
+	brick_texture += 1 * brick_texture_direction
+	if brick_texture == len(Brick.TEXTURES) or brick_texture == 1:
+		brick_texture_direction *= -1
+
+
 func setup_bricks() -> void:
 	for brick in bricks.get_children():
 		brick.queue_free()
 	
 	var brick_pos: Vector2i = Vector2i.ZERO
 	brick_pos.y += BRICK_Y_OFFSET
-	for y in range(1, BRICK_LAYOUT.y +1):
-		for x in range(1, BRICK_LAYOUT.x +1):
-			var brick: Brick = preload("res://source/brick/Brick.tscn").instantiate()
-			brick.position = brick_pos
-			brick.points = 1
-			brick.got_hit.connect(_on_brick_hit)
-			brick.tree_exited.connect(_on_brick_exited)
-			bricks.add_child(brick)
-			brick_pos.x = x * Brick.SIZE.x
-			if y%2 == 0:
-				brick.set_texture(1)
-			else:
-				brick.set_texture(2)
-		brick_pos.x = 0
+	# this for is weird, take a look at it later
+	for y in range(BRICK_LAYOUT.y -1, -1, -1):
 		brick_pos.y = (y * Brick.SIZE.y) + BRICK_Y_OFFSET
+		brick_spawner(brick_pos.y)
+		brick_pos.x = 0
 
 func setup_paddle() -> void:
 	paddle.position = PADDLE_START_POS
-	paddle.level = current_level
 	paddle.change_paddle_size()
 	paddle.extralife.connect(func(): life_gained.emit())
 	paddle.multiball.connect(func(): multiball(false))
@@ -91,7 +102,6 @@ func setup_ball(on_hold: bool = true) -> void:
 func config_ball(new_ball: Ball, on_hold: bool) -> void:
 	new_ball.global_position = paddle.ball_spawn.global_position
 	new_ball.hold_position = paddle.ball_spawn
-	new_ball.level = current_level
 	new_ball.on_hold = on_hold
 	balls.call_deferred("add_child", new_ball)
 
@@ -129,7 +139,3 @@ func _on_death_area_entered(body) -> void:
 			if not remaining_ball.dead:
 				return
 		life_lost.emit()
-
-func _on_brick_exited() -> void:
-	if len(bricks.get_children()) == 0:
-		no_bricks_left.emit()
