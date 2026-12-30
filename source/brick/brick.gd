@@ -9,7 +9,8 @@ const TEXTURES: Dictionary[int,Texture2D] = {
 	2: preload("res://assets/bricks/brick02.png"),
 	3: preload("res://assets/bricks/brick03.png"),
 	4: preload("res://assets/bricks/brick04.png"),
-	5: preload("res://assets/bricks/brick05.png")
+	5: preload("res://assets/bricks/brick05.png"),
+	6: preload("res://assets/bricks/brick06.png")
 }
 
 var points: int = 0

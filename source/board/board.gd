@@ -14,7 +14,6 @@ var paddle: Paddle
 var brick_texture: int = 1
 var brick_speed: float = 0.7
 var brick_spawn_counter: float = 0
-var brick_texture_direction: int = 1
 
 @onready var bricks: Node2D = $Bricks
 @onready var balls: Node2D = $Balls
@@ -55,9 +54,9 @@ func brick_spawner(y_pos: float = 0) -> void:
 		bricks.add_child(brick)
 		brick.set_texture(brick_texture)
 	
-	brick_texture += 1 * brick_texture_direction
-	if brick_texture == len(Brick.TEXTURES) or brick_texture == 1:
-		brick_texture_direction *= -1
+	brick_texture += 1
+	if brick_texture > len(Brick.TEXTURES):
+		brick_texture = 1
 
 
 func setup_bricks() -> void:
@@ -70,7 +69,7 @@ func setup_bricks() -> void:
 	for y in range(BRICK_LAYOUT.y -1, -1, -1):
 		brick_pos.y = (y * Brick.SIZE.y) + BRICK_Y_OFFSET
 		brick_spawner(brick_pos.y)
-		brick_pos.x = 0
+
 
 func setup_paddle() -> void:
 	paddle.position = PADDLE_START_POS
