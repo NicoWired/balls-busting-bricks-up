@@ -20,6 +20,7 @@ var discord_button: SocialEntry = preload("res://source/Menu/SocialEntry.tscn").
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
 	
+	#region menu
 	menu_entries.add_child(bgm_entry)
 	bgm_entry.label.text = "BGM"
 	bgm_entry.h_slider.value = Config.bgm_volume
@@ -29,7 +30,9 @@ func _ready() -> void:
 	sfx_entry.label.text = "SFX"
 	sfx_entry.h_slider.value = Config.sfx_volume
 	sfx_entry.value_changed.connect(func(x): Config.sfx_volume = x)
+	#endregion menu
 	
+	#region socials
 	twitter_button.button_texture = TWITTER_LOGO
 	twitter_button.url = "https://x.com/NicoWired"
 	social_entries.add_child(twitter_button)
@@ -45,6 +48,7 @@ func _ready() -> void:
 	discord_button.button_texture = DISCORD_LOGO
 	discord_button.url = "https://discord.gg/myjpWtBT4X"
 	social_entries.add_child(discord_button)
+	#endregion socials
 
 func on_visibility_changed() -> void:
 	get_tree().paused = visible

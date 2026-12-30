@@ -5,8 +5,11 @@ signal got_hit
 
 const SIZE: Vector2i = Vector2i(16,8)
 const TEXTURES: Dictionary[int,Texture2D] = {
-	1: preload("res://assets/bricks/brick2.png"),
-	2: preload("res://assets/bricks/brick3.png")
+	1: preload("res://assets/bricks/brick01.png"),
+	2: preload("res://assets/bricks/brick02.png"),
+	3: preload("res://assets/bricks/brick03.png"),
+	4: preload("res://assets/bricks/brick04.png"),
+	5: preload("res://assets/bricks/brick05.png")
 }
 
 var points: int = 0
