@@ -1,11 +1,11 @@
 class_name Level
 extends Node
 
-const MAX_LIFE: int = 3
+const STARTING_LIFE: int = 3
 
 var awaiting_restart: bool = false
 
-var life: int = MAX_LIFE:
+var life: int = STARTING_LIFE:
 	set(value):
 		life = value
 		hud.set_life(life)
@@ -25,12 +25,10 @@ func _ready() -> void:
 	board.life_gained.connect(func(): life += 1)
 	board.score_increase.connect(_on_score_increase)
 	start_level()
-	#announcements.next_level(current_level)
-
 
 func _process(_delta: float) -> void:
 	if Input.is_action_pressed("speedup") and not awaiting_restart:
-		Engine.time_scale = 2
+		Engine.time_scale = 5
 	else:
 		Engine.time_scale = 1
 	if Input.is_action_just_pressed("start"):
@@ -66,6 +64,6 @@ func _on_score_increase(points: int) -> void:
 
 func game_over() -> void:
 	awaiting_restart = true
-	life = MAX_LIFE
+	life = STARTING_LIFE
 	score = 0
 	announcements.game_over()

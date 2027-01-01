@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal extralife
 signal multiball
+signal hit
 
 const SIDE_X: int = 4
 const MID_X: int = 8
@@ -10,6 +11,16 @@ const HEIGHT: int = 6
 const SPEED: int = 200
 const BALL_Y_OFFSET: int = -6
 const BASE_PADDLE_SIZE: int = 5
+const INVULN_DURATION: float = 2
+
+var invulnerable: bool = false:
+	set(value):
+		if value:
+			invulnerable_timer.start()
+		invulnerable = value
+		paddle_left.material.set_shader_parameter("enabled", value)
+		paddle_mid.material.set_shader_parameter("enabled", value)
+		paddle_right.material.set_shader_parameter("enabled", value)
 
 var width: float:
 		get:
@@ -24,11 +35,16 @@ var width: float:
 @onready var ball_spawn: Marker2D = $BallSpawn
 @onready var area: Area2D = $Area
 @onready var drag_controller: DragController = $DragController
+@onready var invulnerable_timer: Timer = $InvulnerableTimer
 
 
 func _ready() -> void:
 	area.area_entered.connect(_on_area_enterd)
+	area.body_entered.connect(_on_body_entered)
 	change_paddle_size()
+	
+	invulnerable_timer.wait_time = INVULN_DURATION
+	invulnerable_timer.timeout.connect(func(): invulnerable = false)
 
 func _physics_process(_delta: float) -> void:
 	if drag_controller.dragging:
@@ -99,6 +115,14 @@ func setup_area() -> void:
 	area.add_child(right_collision.duplicate())
 	area.add_child(central_collision.duplicate())
 	area.add_child(left_collision.duplicate())
+
+func _on_body_entered(foreign_body) -> void:
+	if foreign_body is Brick and not invulnerable:
+		invulnerable = true
+		var explosion: Explosion = preload("res://source/explosion/explosion.tscn").instantiate()
+		explosion.radius = width / 2 + 1
+		explosion.position = global_position
+		hit.emit(explosion)
 
 func _on_area_enterd(foreign_area) -> void:
 	if foreign_area is PowerUp:

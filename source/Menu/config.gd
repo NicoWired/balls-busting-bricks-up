@@ -1,7 +1,7 @@
 extends Node
 
-signal bgm_volume_changed
-signal sfx_volume_changed
+signal bgm_volume_changed(value: float)
+signal sfx_volume_changed(value: float)
 
 const FILE_PATH: String = "user://settings.cfg"
 
@@ -14,7 +14,7 @@ var bgm_volume: float = 0.5:
 var sfx_volume: float = 0.5:
 	set(value):
 		sfx_volume = clamp(value,0,1)
-		sfx_volume_changed.emit(bgm_volume)
+		sfx_volume_changed.emit(sfx_volume)
 
 
 var schema: Dictionary[StringName,Setting] = {

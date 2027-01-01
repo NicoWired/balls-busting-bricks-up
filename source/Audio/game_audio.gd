@@ -6,6 +6,7 @@ var bgm: AudioStreamPlayer = AudioStreamPlayer.new()
 var muted: bool = false:
 	set(value):
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), value)
+		muted = value
 
 
 func _ready() -> void:

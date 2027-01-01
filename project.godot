@@ -248,6 +248,7 @@ left_click={
 2d_physics/layer_4="Wall"
 2d_physics/layer_5="Death"
 2d_physics/layer_6="PowerUp"
+2d_physics/layer_7="Explosion"
 
 [physics]
 

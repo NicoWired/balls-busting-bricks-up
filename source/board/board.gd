@@ -11,18 +11,23 @@ const PADDLE_START_POS: Vector2i = Vector2i(80, 260)
 const POWERUP_CHANCE: float = 0.2
 
 var paddle: Paddle
-var brick_texture: int = 1
-var brick_speed: float = 0.7
-var brick_spawn_counter: float = 0
+var brick_texture: int
+var brick_speed: float = 0.6
+var brick_spawn_counter: float
 
 @onready var bricks: Node2D = $Bricks
 @onready var balls: Node2D = $Balls
 @onready var death_area: Area2D = $DeathArea
 @onready var power_ups: Node2D = $PowerUps
+@onready var explosions: Node2D = $Explosions
 
 
 func _ready() -> void:
 	paddle = preload("res://source/paddle/paddle.tscn").instantiate()
+	paddle.extralife.connect(func(): life_gained.emit())
+	paddle.multiball.connect(func(): multiball(false))
+	paddle.hit.connect(_on_paddle_hit)
+	
 	add_child(paddle)
 	setup_walls()
 	setup_death()
@@ -39,9 +44,14 @@ func setup_board():
 	setup_paddle()
 	setup_ball()
 	cleanup_powerups()
+	cleanup_explosions()
 
 func cleanup_powerups() -> void:
 	for child in power_ups.get_children():
+		child.queue_free()
+
+func cleanup_explosions() -> void:
+	for child in explosions.get_children():
 		child.queue_free()
 
 func brick_spawner(y_pos: float = 0) -> void:
@@ -63,6 +73,9 @@ func setup_bricks() -> void:
 	for brick in bricks.get_children():
 		brick.queue_free()
 	
+	brick_spawn_counter = 0
+	brick_texture = 1
+	
 	var brick_pos: Vector2i = Vector2i.ZERO
 	brick_pos.y += BRICK_Y_OFFSET
 	# this for is weird, take a look at it later
@@ -74,8 +87,6 @@ func setup_bricks() -> void:
 func setup_paddle() -> void:
 	paddle.position = PADDLE_START_POS
 	paddle.change_paddle_size()
-	paddle.extralife.connect(func(): life_gained.emit())
-	paddle.multiball.connect(func(): multiball(false))
 
 func setup_walls() -> void:
 	var left_wall: Wall = preload("res://source/walls/wall.tscn").instantiate()
@@ -121,11 +132,15 @@ func space_pressed() -> void:
 		if ball.on_hold:
 			ball.on_hold = false
 
+func _on_paddle_hit(explosion: Explosion) -> void:
+	explosions.call_deferred("add_child", explosion)
+	life_lost.emit()
+
 func _on_brick_hit(hit_brick: Brick) -> void:
 	if randf() < POWERUP_CHANCE:
 		var powerup: PowerUp = preload("res://source/Powerups/Powerup.tscn").instantiate()
 		powerup.global_position = hit_brick.global_position
-		power_ups.add_child(powerup)
+		power_ups.call_deferred("add_child", powerup)
 	
 	score_increase.emit(hit_brick.points)
 	
@@ -138,3 +153,5 @@ func _on_death_area_entered(body) -> void:
 			if not remaining_ball.dead:
 				return
 		life_lost.emit()
+	elif body is Brick:
+		body.queue_free()

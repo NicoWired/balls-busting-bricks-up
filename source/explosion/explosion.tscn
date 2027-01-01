@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cg7w1buw462to"]
+
+[ext_resource type="Shader" uid="uid://d0re4bce6pder" path="res://source/explosion/explosion.gdshader" id="1_0l23w"]
+[ext_resource type="Texture2D" uid="uid://ct5ueho1xs2ha" path="res://icon.svg" id="2_p0lkg"]
+[ext_resource type="Script" uid="uid://dbw83yrryty50" path="res://source/explosion/explosion.gd" id="3_o0c30"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5lv2"]
+resource_local_to_scene = true
+shader = ExtResource("1_0l23w")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/radius = 0.0
+shader_parameter/thickness = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p0lkg"]
+resource_local_to_scene = true
+
+[node name="Explosion" type="Sprite2D" unique_id=1036861037]
+material = SubResource("ShaderMaterial_i5lv2")
+texture = ExtResource("2_p0lkg")
+script = ExtResource("3_o0c30")
+
+[node name="Area" type="Area2D" parent="." unique_id=1656564656]
+collision_layer = 64
+collision_mask = 4
+
+[node name="Collision" type="CollisionShape2D" parent="Area" unique_id=2142253470]
+shape = SubResource("CircleShape2D_p0lkg")
